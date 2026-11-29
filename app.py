@@ -1,48 +1,57 @@
 import streamlit as st
-import difflib
-import time
 
-st.set_page_config(page_title="CodePrint", page_icon="🛡️", layout="centered")
+# 1. OOP - Class Based Project (Jo apne parha hai)
+class SawalJawab:
+    def __init__(self, naam, sawal):
+        # Variables
+        self.naam = naam
+        self.sawal = sawal
+        self.jawab = "Abhi jawab nahi aya"
 
-st.markdown("""
-<style>
-.stApp { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-.box { background: rgba(255,255,255,0.9); padding: 20px; border-radius: 15px; margin: 10px 0; }
-</style>
-""", unsafe_allow_html=True)
+    # Function
+    def jawab_likho(self, jawab):
+        self.jawab = jawab
 
-st.title("🛡️ CodePrint")
-st.subheader("Every coder has a fingerprint")
-st.write("See what the student's code actually did. Not just if it passed.")
+# 2. File Handling + Exception Handling (Jo apne parha hai)
+def save_karo(sawal_list):
+    try:
+        with open("sawal.txt", "w") as file:
+            for s in sawal_list:
+                file.write(s.naam + " | " + s.sawal + " | " + s.jawab + "\n")
+    except Exception as e:
+        st.write("File error:", e)
 
-st.markdown('<div class="box">', unsafe_allow_html=True)
-col1, col2 = st.columns(2)
-with col1:
-    st.write("**Student Code**")
-    student_code = st.text_area("student", height=200, placeholder="yahan student ka code paste karo", label_visibility="collapsed")
-with col2:
-    st.write("**Original / Teacher Code**")
-    teacher_code = st.text_area("teacher", height=200, placeholder="yahan original code", label_visibility="collapsed")
+st.title("Online Tutor")
 
-if st.button("🔍 Generate Execution Receipt"):
-    if not student_code or not teacher_code:
-        st.warning("Dono code paste karo!")
+# 3. Data Structure - List
+sawal_list = []
+
+# 4. Student Part
+st.header("Bacha - Sawal Pouche")
+naam = st.text_input("Naam likho")
+sawal = st.text_input("Sawal likho")
+
+# 5. Conditional - If Else (Jo apne parha hai)
+if st.button("Sawal Bhejo"):
+    if naam != "" and sawal != "":
+        # Class ka Object
+        naya_sawal = SawalJawab(naam, sawal)
+        sawal_list.append(naya_sawal)
+        save_karo(sawal_list)
+        st.success("Sawal save ho gaya!")
     else:
-        similarity = difflib.SequenceMatcher(None, student_code, teacher_code).ratio() * 100
-        
-        st.markdown("### 🧾 Execution Receipt")
-        st.write(f"**Lines:** {len(student_code.splitlines())}")
-        st.write(f"**Similarity:** {similarity:.2f}%")
-        st.write(f"**Time:** {time.strftime('%Y-%m-%d')}")
-        
-        if similarity > 80:
-            st.error("❌ VERDICT: REJECTED - Possible ChatGPT / Copy")
-        elif similarity > 50:
-            st.warning("⚠️ VERDICT: REVIEW - Needs checking")
-        else:
-            st.success("✅ VERDICT: SAFE - Original Effort")
-        
-        st.balloons()
+        st.warning("Naam aur Sawal dono likho")
 
-st.markdown('</div>', unsafe_allow_html=True)
-st.caption("Built for FemHack 2026 - Online Tutor Track")
+# 6. Teacher Part
+st.header("Teacher - Jawab De")
+if len(sawal_list) == 0:
+    st.info("Abhi koi sawal nahi hai")
+else:
+    # 7. Loop - For Loop (Jo apne parha hai)
+    for s in sawal_list:
+        st.write("Sawal:", s.sawal)
+        st.write("Bacha:", s.naam)
+        jawab = st.text_input("Jawab likho")
+        if st.button("Jawab Bhejo"):
+            s.jawab_likho(jawab)
+            st.success("Jawab: " + s.jawab)
