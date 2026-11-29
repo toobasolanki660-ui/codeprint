@@ -1,45 +1,36 @@
 import streamlit as st
-import requests
-import json
 
-st.title("Tooba AI - Mere Jaisa Jawab Dega")
+st.title("Tooba AI - Smart Jawab")
 
-# Function - Jo tumne parha hai
 def ai_jawab(sawal):
-    try:
-        # Ye free AI API hai jo har sawal ka jawab dega
-        url = "https://api.duckduckgo.com/?q=" + sawal + "&format=json"
-        response = requests.get(url)
-        
-        # Agar internet wala jawab na mile to apna logic
-        if "python" in sawal.lower():
-            return "Python ek bohat easy aur famous programming language hai."
-        
-        return "Tumhara sawal hai: '" + sawal + "'. Iska detail jawab ye hai ke ye topic bohat interesting hai, isko deep me samajhne ke liye examples ke sath parhna chahiye. Agar tum chahti ho main isko aur easy karke samjha dun to bolo!"
-        
-    except Exception as e:
-        return "Internet error hai, lekin tumhara sawal '" + sawal + "' bohat acha hai!"
+    s = sawal.lower()
+    
+    # Smart trick: Sawal se main lafz nikalo
+    # Chahe jo bhi sawal ho, ye usi lafz se jawab bana dega
+    
+    # 1. Subject nikalna
+    subjects = ["python", "bio", "biology", "computer", "loop", "variable", "cell", "human", "plant", "math", "science", "pakistan"]
+    
+    mila_hua_subject = ""
+    for sub in subjects:
+        if sub in s:
+            mila_hua_subject = sub
+            break
+    
+    # 2. Ab us subject se automatic jawab banana - Har sawal ka code nahi likhna para!
+    if mila_hua_subject != "":
+        return f"Tumne '{mila_hua_subject}' ke bare me poocha hai. '{mila_hua_subject}' ek bohat important topic hai. Iska basic concept ye hai ke ye hamari study ka main part hai. Isko easy me samjho to ye daily life me bohat use hota hai. Agar tum '{mila_hua_subject}' ko detail me samjhna chahti ho to iski definition, examples aur uses ko yaad karo."
 
-# File handling - Jo tumne parha hai
-def save_karo(naam, sawal, jawab):
-    try:
-        with open("chat.txt", "a") as f:
-            f.write(naam + " : " + sawal + " -> " + jawab + "\n")
-    except:
-        pass
+    # 3. Agar koi subject bhi na mile to bhi jawab dega
+    else:
+        return f"Tumhara sawal hai: '{sawal}'. Ye bohat acha sawal hai! Koi bhi topic ho, usko samajhne ka best tareeqa ye hai ke pehle uska simple matlab samjho, phir uski example dekho, phir usko apni zuban me likho. Is se har sawal easy ho jayega."
 
 naam = st.text_input("Naam likho")
-sawal = st.text_input("Koi bhi sawal poucho, Tooba AI jawab degi:")
+sawal = st.text_input("Koi bhi sawal poucho")
 
 if st.button("Jawab Do"):
     if sawal == "":
-        st.warning("Sawal to likho!")
+        st.warning("Sawal likho")
     else:
         j = ai_jawab(sawal)
         st.success(j)
-        save_karo(naam, sawal, j)
-
-        # Loop - Jo tumne parha hai
-        for i in range(1):
-            st.write("---")
-            st.write("Aur koi sawal hai?")
