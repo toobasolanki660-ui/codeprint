@@ -14,8 +14,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.title("🌈👑✨ Tooba's Magic Calculator ✨👑🌈")
-st.markdown("<h2 style='text-align:center; color:#FF0080;'>💖⭐ Made With Love By Tooba ⭐💖</h2>", unsafe_allow_html=True)
-st.markdown("<h3 style='text-align:center;'>🎉🎨 5 Calculator In 1 - Sab Se Best 🎨🎉</h3>", unsafe_allow_html=True)
 
 def simple_calc(a, b, op):
     if op == "+": return a + b
@@ -113,5 +111,5 @@ elif choice == "🛍️💜 5. Shopping Calculator 💜🛍️":
         st.balloons()
     st.markdown("</div>", unsafe_allow_html=True)
 
-st.markdown("<h3 style='text-align:center; color:#FF0080;'>🌸💖 Thank You For Using My App! 💖🌸</h3>", unsafe_allow_html=True)
-st.markdown("<h4 style='text-align:center;'>👑 Made By Tooba 👑 | 🏆 Best Project 🏆 | 🌈 2026 🌈</h4>", unsafe_allow_html=True)
+st.markdown("<h3 style='text-align:center; color:#FF0080;'>🌸💖 Thank You! 💖🌸</h3>", unsafe_allow_html=True)
+st.markdown("<h4 style='text-align:center;'>🌈 2026 🌈</h4>", unsafe_allow_html=True)
